@@ -13,19 +13,42 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model Product {
+// model Order {
+//  id Int @id @default(autoincrement())
+//  productId Int
+//   createdAt DateTime @default(now())
+//  updatedAt DateTime @updatedAt
+//  product Product @relation(fields: [productId], references: [id])
+// }
+model User {
+ id Int @id @default(autoincrement())
+ name String
+ email String @unique
+ password String
+ createdAt DateTime @default(now())
+ updatedAt DateTime @updatedAt
+ }
+
+ model Product {
  id Int @id @default(autoincrement())
  name String
  description String?
  price       Float
  createdAt DateTime @default(now())
  updatedAt DateTime @updatedAt
- orders Order[] // one-to-many
+//  orders Order[] // one-to-many
+
+  categoryId Int
+
+  category Category @relation(fields: [categoryId], references: [id])
+ imageUrl    String?   // <-- เพิ่มตรงนี้ (optional)
+  
 }
-model Order {
- id Int @id @default(autoincrement())
- productId Int
-  createdAt DateTime @default(now())
- updatedAt DateTime @updatedAt
- product Product @relation(fields: [productId], references: [id])
-}
+
+ model Category{
+  id Int @id @default(autoincrement())
+  name String @unique
+
+  product Product[]
+  
+ }

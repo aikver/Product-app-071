@@ -1,0 +1,30 @@
+import { prisma } from '@/lib/prisma'
+import { NextResponse } from 'next/server'
+
+// PUT: แก้ไขสินค้า
+export async function PUT(req: Request, { params }: { params: { id: string } }) {
+  const body = await req.json()
+  const id = parseInt(params.id)
+
+  const updated = await prisma.product.update({
+    where: { id },
+    data: {
+      name: body.name,
+      description: body.description,
+      price: body.price,
+    },
+  })
+
+  return NextResponse.json(updated)
+}
+
+// DELETE: ลบสินค้า
+export async function DELETE(_: Request, { params }: { params: { id: string } }) {
+  const id = parseInt(params.id)
+
+  const deleted = await prisma.product.delete({
+    where: { id },
+  })
+
+  return NextResponse.json({ message: 'Deleted', deleted })
+}
